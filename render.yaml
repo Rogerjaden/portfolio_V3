@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: roger-portfolio-v3-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: GITHUB_USERNAME
+        value: Rogerjaden
+      - key: LEETCODE_USERNAME
+        value: Rogerjaden
+      - key: FRONTEND_ORIGIN
+        value: '*'
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: ELEVENLABS_VOICE_ID
+        value: 21m00Tcm4TlvDq8ikWAM
+
+  - type: web
+    name: roger-portfolio-v3
+    runtime: static
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_API_BASE_URL
+        sync: false
+      - key: VITE_CONTACT_FORM_URL
+        sync: false

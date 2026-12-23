@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f4f4f0;
+  --hover-bg: #eaeae6;
+  --accent: #111111;
+  --text: #111111;
+  --muted: #8a8a8a;
+  --muted-light: #5c5c5c;
+}
+
+html {
+  background-color: #f4f4f0;
+  color: #111111;
+  scroll-behavior: auto;
+}
+
+body {
+  background-color: #f4f4f0;
+  color: #111111;
+  font-family: 'Geist', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: rgba(0, 0, 0, 0.1);
+  color: #000000;
+}
+
+.fade-text-wrapper {
+  position: relative;
+}
+
+.fade-text-ghost {
+  opacity: 0.15;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.fade-text-main {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  opacity: 0;
+  font-weight: 700;
+  text-transform: uppercase;
+  transition: opacity 0.5s ease;
+}
+
+.fade-text-main.visible {
+  opacity: 1;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    d: path(
+      'M0,20 C80,8 160,32 240,20 C320,8 400,32 480,20 C560,8 640,32 720,20 C800,8 800,32 800,20 L800,40 L0,40 Z'
+    );
+  }
+  50% {
+    d: path(
+      'M0,20 C80,32 160,8 240,20 C320,32 400,8 480,20 C560,32 640,8 720,20 C800,32 800,8 800,20 L800,40 L0,40 Z'
+    );
+  }
+}
+
+@keyframes wave2 {
+  0%,
+  100% {
+    d: path(
+      'M0,15 C100,6 200,24 300,15 C400,6 500,24 600,15 C700,6 800,24 800,15 L800,30 L0,30 Z'
+    );
+  }
+  50% {
+    d: path(
+      'M0,15 C100,24 200,6 300,15 C400,24 500,6 600,15 C700,24 800,6 800,15 L800,30 L0,30 Z'
+    );
+  }
+}
+
+@keyframes waveDrift {
+  0%,
+  100% {
+    transform: translateX(0) translateY(-60%);
+  }
+  50% {
+    transform: translateX(-30%) translateY(-60%);
+  }
+}
+
+@keyframes waveDrift2 {
+  0%,
+  100% {
+    transform: translateX(-20%) translateY(-45%);
+  }
+  50% {
+    transform: translateX(10%) translateY(-45%);
+  }
+}
+
+@keyframes vinylSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(1turn);
+  }
+}
+
+.awwryy-md p {
+  margin-bottom: 0.5rem;
+}
+.awwryy-md p:last-child {
+  margin-bottom: 0;
+}
